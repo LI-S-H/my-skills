@@ -1,30 +1,22 @@
 # My Skills
 
-个人 Agent Skills 仓库，沉淀可复用的工作流、检查清单、脚本和 Agent 指令。
+我把日常开发里反复用到的步骤整理成了 Agent Skills。比如修一个偶发的重复下单问题，先让 Agent 找出复现条件和事务边界，修复后用同一组输入回归，再检查重试和并发场景。
 
-GitHub: [LI-S-H/my-skills](https://github.com/LI-S-H/my-skills)
+| 你想做什么 | 从哪里开始 |
+| --- | --- |
+| 把模糊需求变成可验收的任务 | [需求澄清](universal/requirement-clarifier/SKILL.md) → [方案设计](universal/dev-solution-report/SKILL.md) |
+| 按确认过的方案开发、测试和复审 | [分步实施](universal/incremental-dev-delivery/SKILL.md) · [任务审查](universal/task-review-executor/SKILL.md) |
+| 排查故障或评估存量代码 | [Bug 修复](universal/bug-fix/SKILL.md) · [代码审查与重构](universal/code-audit-and-refactor/SKILL.md) · [Java 规范](universal/java-code-style/SKILL.md) |
+| 从页面需求走到浏览器验收 | [前端技能索引](frontend-agent-skill-kit/frontend-skill-index/SKILL.md) |
+| 整理技术文章和 Hexo 元数据 | [博客写作](blog/blog-writer/SKILL.md) · [Front Matter](blog/hexo-front-matter/SKILL.md) |
 
-这个仓库不是单一 skill，而是一个个人 Skills 总仓库：
+## 试一个小任务
 
-- **前端开发包**：位于 `frontend-agent-skill-kit/`，覆盖前端项目从需求澄清、PRD、开发规范、契约同步、代码审核、浏览器 QA、产品验收到修复沉淀的完整闭环。
-- **博客写作包**：位于 `blog/`，把技术博客写作和 Hexo front matter 处理放在一起，方便写文章和发布。
-- **通用工作流工具**：位于 `universal/`，沉淀需求澄清、任务审查、Bug 修复等可复用 Agent 工作流。
+安装 [通用开发技能](universal/) 后，在项目里给 Agent 一条具体指令。
 
-## 适用工具
+> 用 bug-fix 排查用户连续点击两次提交后生成重复订单的问题。先沿请求链路复现，标出已有的幂等保护和缺口，给出回归用例，暂时不要改代码。
 
-- Codex / OpenAI Codex CLI / Codex 桌面端
-- Claude Code / Claude Cowork
-- Cursor、Gemini CLI、Roo Code 等支持自定义规则或上下文的 Agent 工具
-- 团队内部自建 Agent、代码审核助手、CI 检查脚本
-- Trae 等支持 Skills 体系的 IDE
-
-## 快速导航
-
-| 分组 | 目录 | 用途 |
-| --- | --- | --- |
-| 前端开发包 | `frontend-agent-skill-kit/` | 前端项目全流程开发、审核、验收和自进化沉淀 |
-| 博客写作包 | `blog/` | 技术博客写作、Hexo 文章头部信息生成 |
-| 通用工作流工具 | `universal/` | 需求澄清、复杂任务审查、Bug 修复闭环 |
+这些技能通过名称相互引用，建议把同组目录一起安装，按任务选择入口。复杂改动的独立复审需要支持并行子任务的客户端，前端验收还需要真实浏览器。安装前请先检查同名技能，保留你已有的修改。
 
 ## 仓库结构
 
@@ -44,6 +36,10 @@ my-skills/
 │   ├── blog-writer/                      # 技术博客写作
 │   └── hexo-front-matter/                # Hexo front matter 生成
 └── universal/                            # 通用工作流工具
+    ├── dev-solution-report/              # 方案设计与确认
+    ├── incremental-dev-delivery/         # 分步实施、测试和复审
+    ├── code-audit-and-refactor/          # 存量代码审查与重构
+    ├── java-code-style/                  # Java 开发与审查规范
     ├── bug-fix/                          # Bug 修复闭环
     ├── requirement-clarifier/            # 需求澄清
     └── task-review-executor/             # 复杂任务审查执行
@@ -157,6 +153,10 @@ my-skills/
 
 | Skill | 路径 | 用途 |
 | --- | --- | --- |
+| `dev-solution-report` | `universal/dev-solution-report/` | 区分局部改动与复杂需求，约定验证方式和方案修订流程 |
+| `incremental-dev-delivery` | `universal/incremental-dev-delivery/` | 按功能分步实现，逐步验证，复审后再交付 |
+| `code-audit-and-refactor` | `universal/code-audit-and-refactor/` | 从结构、事务、并发、SQL 等 11 个维度检查已有实现 |
+| `java-code-style` | `universal/java-code-style/` | 约定职责划分、命名、边界判断和批量访问方式 |
 | `requirement-clarifier` | `universal/requirement-clarifier/` | 检测并澄清模糊需求，确保需求可拆解为具体任务 |
 | `task-review-executor` | `universal/task-review-executor/` | 通过多 Agent 协作审查复杂任务，包含流程审批、产出验收和问题修正循环 |
 | `bug-fix` | `universal/bug-fix/` | Bug 修复闭环，强调先诊断根因、再实施修复、最后验证和记录 |
@@ -246,36 +246,3 @@ Copy-Item .\universal\* $env:USERPROFILE\.codex\skills -Recurse
 建议不要一次性加载所有规则。按任务阶段加载最相关的 skill，Agent 更容易稳定执行。
 
 ---
-
-## 手动推送到 GitHub
-
-当前仓库已经是一个总仓库，不需要重新打包成新仓库。整理 README 后，推荐按下面步骤手动推送：
-
-```bash
-# 1. 查看改动
-git status
-
-git diff README.md
-
-# 2. 暂存 README
-git add README.md
-
-# 3. 提交
-git commit -m "docs: align readme with skills directory layout"
-
-# 4. 推送到 GitHub
-git push origin master
-```
-
-如果你的远端默认分支是 `main`，最后一步改成：
-
-```bash
-git push origin main
-```
-
-推送前可以先确认远端和当前分支：
-
-```bash
-git remote -v
-git branch --show-current
-```
