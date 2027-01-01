@@ -1,5 +1,7 @@
 # My Skills
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 我把日常开发里反复用到的步骤整理成了 Agent Skills。比如修一个偶发的重复下单问题，先让 Agent 找出复现条件和事务边界，修复后用同一组输入回归，再检查重试和并发场景。
 
 | 你想做什么 | 从哪里开始 |
@@ -246,3 +248,7 @@ Copy-Item .\universal\* $env:USERPROFILE\.codex\skills -Recurse
 建议不要一次性加载所有规则。按任务阶段加载最相关的 skill，Agent 更容易稳定执行。
 
 ---
+
+## 开源协议
+
+本项目采用 [MIT 许可证](LICENSE)。使用、修改或分发本项目时，请保留版权声明和许可声明。
